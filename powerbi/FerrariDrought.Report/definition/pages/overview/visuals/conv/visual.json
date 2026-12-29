@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "conv",
+  "position": {
+    "x": 780,
+    "y": 380,
+    "width": 480,
+    "height": 320,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "season_team"
+                    }
+                  },
+                  "Property": "year"
+                }
+              },
+              "queryRef": "season_team.year"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "season_team"
+                    }
+                  },
+                  "Property": "Pole conversion %"
+                }
+              },
+              "queryRef": "season_team.Pole conversion %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pole to win %'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

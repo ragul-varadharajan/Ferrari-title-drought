@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "wins",
+  "position": {
+    "x": 660,
+    "y": 20,
+    "width": 600,
+    "height": 340,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "season_team"
+                    }
+                  },
+                  "Property": "year"
+                }
+              },
+              "queryRef": "season_team.year"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "season_team"
+                    }
+                  },
+                  "Property": "Wins"
+                }
+              },
+              "queryRef": "season_team.Wins"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "season_team"
+                    }
+                  },
+                  "Property": "Poles"
+                }
+              },
+              "queryRef": "season_team.Poles"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Wins and poles'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

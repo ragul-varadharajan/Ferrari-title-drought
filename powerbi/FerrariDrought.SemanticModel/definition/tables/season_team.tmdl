@@ -1,0 +1,89 @@
+table season_team
+
+	measure 'Points' = SUM(season_team[points])
+		formatString: #,0
+
+	measure 'Gap to champion' = SUM(season_team[gap_to_champion])
+		formatString: #,0
+
+	measure 'Wins' = SUM(season_team[wins])
+		formatString: 0
+
+	measure 'Poles' = SUM(season_team[poles])
+		formatString: 0
+
+	measure 'DNF %' = AVERAGE(season_team[dnf_pct])
+		formatString: 0.0
+
+	measure 'Pole conversion %' = DIVIDE(SUM(season_team[wins_from_pole]), SUM(season_team[poles])) * 100
+		formatString: 0
+
+	column year
+		dataType: double
+		summarizeBy: none
+		sourceColumn: year
+
+	column team
+		dataType: string
+		summarizeBy: none
+		sourceColumn: team
+
+	column position
+		dataType: double
+		summarizeBy: none
+		sourceColumn: position
+
+	column points
+		dataType: double
+		summarizeBy: none
+		sourceColumn: points
+
+	column gap_to_champion
+		dataType: double
+		summarizeBy: none
+		sourceColumn: gap_to_champion
+
+	column champion
+		dataType: double
+		summarizeBy: none
+		sourceColumn: champion
+
+	column wins
+		dataType: double
+		summarizeBy: none
+		sourceColumn: wins
+
+	column podiums
+		dataType: double
+		summarizeBy: none
+		sourceColumn: podiums
+
+	column poles
+		dataType: double
+		summarizeBy: none
+		sourceColumn: poles
+
+	column wins_from_pole
+		dataType: double
+		summarizeBy: none
+		sourceColumn: wins_from_pole
+
+	column dnf_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: dnf_pct
+
+	column places_gained
+		dataType: double
+		summarizeBy: none
+		sourceColumn: places_gained
+
+	partition season_team = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/ragul-varadharajan/ferrari-title-drought/main/data/clean/season_team.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year", type number}, {"team", type text}, {"position", type number}, {"points", type number}, {"gap_to_champion", type number}, {"champion", type number}, {"wins", type number}, {"podiums", type number}, {"poles", type number}, {"wins_from_pole", type number}, {"dnf_pct", type number}, {"places_gained", type number}}, "en-US")
+				in
+				    Typed
