@@ -24,5 +24,3 @@ SQL, Python and Power BI on Formula 1 results, 2009 to 2026.
 
 ## Data
 [F1DB](https://github.com/f1db/f1db), CC BY 4.0, filtered to 2009 onwards.
-
-Built with AI assistance.
