@@ -40,10 +40,10 @@
                       "Entity": "season_team"
                     }
                   },
-                  "Property": "Wins"
+                  "Property": "Total wins"
                 }
               },
-              "queryRef": "season_team.Wins"
+              "queryRef": "season_team.Total wins"
             },
             {
               "field": {
@@ -53,10 +53,10 @@
                       "Entity": "season_team"
                     }
                   },
-                  "Property": "Poles"
+                  "Property": "Total poles"
                 }
               },
-              "queryRef": "season_team.Poles"
+              "queryRef": "season_team.Total poles"
             }
           ]
         }

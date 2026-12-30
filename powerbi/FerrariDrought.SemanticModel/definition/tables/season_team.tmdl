@@ -1,15 +1,15 @@
 table season_team
 
-	measure 'Points' = SUM(season_team[points])
+	measure 'Total points' = SUM(season_team[points])
 		formatString: #,0
 
 	measure 'Gap to champion' = SUM(season_team[gap_to_champion])
 		formatString: #,0
 
-	measure 'Wins' = SUM(season_team[wins])
+	measure 'Total wins' = SUM(season_team[wins])
 		formatString: 0
 
-	measure 'Poles' = SUM(season_team[poles])
+	measure 'Total poles' = SUM(season_team[poles])
 		formatString: 0
 
 	measure 'DNF %' = AVERAGE(season_team[dnf_pct])

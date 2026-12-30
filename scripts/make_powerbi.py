@@ -37,7 +37,7 @@ def table(name, cols, measures):
     w(f"{m}/definition/tables/{name}.tmdl", "\n".join(out))
 
 table("season_team", [("year","n"),("team","s"),("position","n"),("points","n"),("gap_to_champion","n"),("champion","n"),("wins","n"),("podiums","n"),("poles","n"),("wins_from_pole","n"),("dnf_pct","n"),("places_gained","n")],
- [("Points", "SUM(season_team[points])", "#,0"), ("Gap to champion", "SUM(season_team[gap_to_champion])", "#,0"), ("Wins", "SUM(season_team[wins])", "0"), ("Poles", "SUM(season_team[poles])", "0"), ("DNF %", "AVERAGE(season_team[dnf_pct])", "0.0"), ("Pole conversion %", "DIVIDE(SUM(season_team[wins_from_pole]), SUM(season_team[poles])) * 100", "0")])
+ [("Total points", "SUM(season_team[points])", "#,0"), ("Gap to champion", "SUM(season_team[gap_to_champion])", "#,0"), ("Total wins", "SUM(season_team[wins])", "0"), ("Total poles", "SUM(season_team[poles])", "0"), ("DNF %", "AVERAGE(season_team[dnf_pct])", "0.0"), ("Pole conversion %", "DIVIDE(SUM(season_team[wins_from_pole]), SUM(season_team[poles])) * 100", "0")])
 def col(t, c): return {"field": {"Column": {"Expression": {"SourceRef": {"Entity": t}}, "Property": c}}, "queryRef": f"{t}.{c}"}
 def mea(t, c): return {"field": {"Measure": {"Expression": {"SourceRef": {"Entity": t}}, "Property": c}}, "queryRef": f"{t}.{c}"}
 def lit(v): return {"expr": {"Literal": {"Value": v}}}
@@ -62,8 +62,8 @@ for p, title in pages:
 
 s="season_team"
 visual("overview","gap","clusteredColumnChart",20,20,620,340,"Points behind the champion (select a team)",{"Category":[col(s,"year")],"Y":[mea(s,"Gap to champion")]})
-visual("overview","wins","lineChart",660,20,600,340,"Wins and poles",{"Category":[col(s,"year")],"Y":[mea(s,"Wins"),mea(s,"Poles")]})
+visual("overview","wins","lineChart",660,20,600,340,"Wins and poles",{"Category":[col(s,"year")],"Y":[mea(s,"Total wins"),mea(s,"Total poles")]})
 visual("overview","team","slicer",20,380,240,320,"Team",{"Values":[col(s,"team")]})
 visual("overview","dnf","lineChart",280,380,480,320,"Did not finish %",{"Category":[col(s,"year")],"Y":[mea(s,"DNF %")]})
 visual("overview","conv","lineChart",780,380,480,320,"Pole to win %",{"Category":[col(s,"year")],"Y":[mea(s,"Pole conversion %")]})
-visual("compare","table","tableEx",20,20,1240,680,"All teams",{"Values":[col(s,"team"),mea(s,"Points"),mea(s,"Wins"),mea(s,"Poles"),mea(s,"Pole conversion %"),mea(s,"DNF %")]})
+visual("compare","table","tableEx",20,20,1240,680,"All teams",{"Values":[col(s,"team"),mea(s,"Total points"),mea(s,"Total wins"),mea(s,"Total poles"),mea(s,"Pole conversion %"),mea(s,"DNF %")]})
